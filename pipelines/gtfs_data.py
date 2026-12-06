@@ -101,11 +101,12 @@ def _decode(data: bytes) -> str:
 
 
 def _members(archive: zipfile.ZipFile) -> dict[str, str]:
-    """GTFS のファイル名（拡張子なし）から zip の中の名前へ。フォルダの中に置かれていても拾う。"""
+    """GTFS のファイル名（拡張子なし）から zip の中の名前へ。フォルダの中に置かれていても拾う。同じ名前が複数あれば浅い方を使う。"""
+    names = sorted(archive.namelist(), key=lambda name: name.count("/"), reverse=True)
     return {
         Path(name).stem: name
-        for name in archive.namelist()
-        if name.endswith(".txt") and Path(name).stem in COLUMNS
+        for name in names
+        if name.endswith(".txt") and Path(name).stem in COLUMNS and not name.startswith("__MACOSX/")
     }
 
 
