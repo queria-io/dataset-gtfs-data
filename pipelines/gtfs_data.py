@@ -142,17 +142,28 @@ def build(data: Path) -> None:
         for name, columns in COLUMNS.items()
     }
     writers = {name: pq.ParquetWriter(out / f"{name}.parquet", schema) for name, schema in schemas.items()}
+    read = []
     try:
         for feed in fetched:
-            with zipfile.ZipFile(feed["path"]) as archive:
-                for name, member in _members(archive).items():
-                    values = _rows(archive, member, COLUMNS[name])
-                    count = len(values[COLUMNS[name][0]])
-                    keys = {k: [feed[k]] * count for k in KEYS}
-                    writers[name].write_table(pa.table({**keys, **values}, schema=schemas[name]))
+            # フィードのファイルを全部読めてから書く。途中で読めなくなったフィードは丸ごと除く
+            try:
+                with zipfile.ZipFile(feed["path"]) as archive:
+                    tables = {name: _rows(archive, member, COLUMNS[name]) for name, member in _members(archive).items()}
+            except Exception as error:
+                logger.warning("%s/%s: %s", feed["organization_id"], feed["feed_id"], error)
+                continue
+            for name, values in tables.items():
+                count = len(values[COLUMNS[name][0]])
+                keys = {k: [feed[k]] * count for k in KEYS}
+                writers[name].write_table(pa.table({**keys, **values}, schema=schemas[name]))
+            read.append(feed)
     finally:
         for writer in writers.values():
             writer.close()
+    unread = len(fetched) - len(read)
+    if failed + unread > len(listed) // 20:
+        raise RuntimeError(f"{failed + unread} of {len(listed)} feeds failed")
+    fetched = read
 
     rows = [{k: feed[k] for k in FEED_KEYS + SOURCE_KEYS} for feed in fetched]
     feed_schema = pa.schema(
