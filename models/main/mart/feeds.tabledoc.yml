@@ -1,0 +1,74 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: フィードの一覧
+description: |-
+  取り込んだ GTFS-JP のフィードの一覧です。1 行が 1 フィードで、利用条件・有効期間・取得したファイルを持ちます。
+
+  - 利用条件はフィードごとに違います（license）。使うときは license とクレジットを確かめてください
+  - valid_from〜valid_to の時刻表だけが入っています。期間の切れたフィードは次の更新で消えます
+primary_key:
+- organization_id
+- feed_id
+sources:
+- gtfs_data
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを登録した組織の ID（gtfs-data.jp の organization_id）
+- name: organization_name
+  title: 組織名
+- name: organization_url
+  title: 組織の Web サイト
+- name: feed_id
+  title: フィード ID
+  description: 組織の中のフィードの ID。organization_id と組で feeds と結合します
+- name: feed_name
+  title: フィード名
+- name: prefecture_code
+  title: 都道府県コード
+  description: 主な運行地域の都道府県（JIS X 0401 の 2 桁）
+  dimension: categorical
+- name: license
+  title: ライセンス
+  description: CC BY 4.0・CC0 1.0・CC BY 2.1 JP など。登録された表記のまま
+  dimension: categorical
+- name: license_url
+  title: ライセンスの URL
+- name: valid_from
+  title: 有効期間の始まり
+  description: このファイルの時刻表を使ってよい最初の日
+- name: valid_to
+  title: 有効期間の終わり
+  description: このファイルの時刻表を使ってよい最後の日
+- name: published_at
+  title: 公開日時
+  description: gtfs-data.jp にこのファイルが公開された日時
+- name: publisher_name
+  title: 作成者
+  description: feed_info.txt の feed_publisher_name
+- name: feed_version
+  title: フィードのバージョン
+  description: feed_info.txt の feed_version
+- name: feed_start_date
+  title: データの開始日
+  description: feed_info.txt の feed_start_date
+- name: feed_end_date
+  title: データの終了日
+  description: feed_info.txt の feed_end_date
+- name: page_url
+  title: 掲載ページの URL
+  description: フィードの gtfs-data.jp のページ
+- name: url
+  title: URL
+  description: 取得した feed.zip の URL
+- name: sha256
+  title: SHA-256
+  description: feed.zip の SHA-256。ほかのテーブルの source_sha256 に当たります
+- name: bytes
+  title: バイト数
+- name: media_type
+  title: メディアタイプ
+- name: retrieved_at
+  title: 取得日時
+  description: 取得した日時（UTC）
