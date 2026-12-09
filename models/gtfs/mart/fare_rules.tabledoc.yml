@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 運賃の区間
-description: 運賃が掛かる路線・区間です。1 行が 1 運賃の 1 区間です。
+title:
+  ja: 運賃の区間
+  en: Fare rules
+description:
+  ja: |-
+    運賃が適用される路線・区間です。1 行が 1 運賃の 1 区間です。
+  en: |-
+    The routes and sections to which each fare applies. Each row is one section of one fare.
 sources:
 - gtfs_data
 spatial_coverage:
@@ -29,4 +35,4 @@ columns:
   description: フィードの gtfs-data.jp のページ
 - name: source_sha256
   title: 元ファイルの SHA-256
-  description: 取得した feed.zip の SHA-256。feeds の sha256 に当たります
+  description: 取得した feed.zip の SHA-256。feeds の sha256 と同じ値です

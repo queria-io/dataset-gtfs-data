@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: フィードの一覧
-description: |-
-  取り込んだ GTFS-JP のフィードの一覧です。1 行が 1 フィードで、利用条件・有効期間・取得したファイルを持ちます。
+title:
+  ja: フィードの一覧
+  en: Feeds
+description:
+  ja: |-
+    取り込んだ GTFS-JP のフィードの一覧です。1 行が 1 フィードで、利用条件・有効期間・取得したファイルを持ちます。
 
-  - 利用条件はフィードごとに違います（license）。使うときは license とクレジットを確かめてください
-  - valid_from〜valid_to の時刻表だけが入っています。期間の切れたフィードは次の更新で消えます
+    - 利用条件はフィードごとに違います（license）。使うときは license とクレジットを確認してください
+    - valid_from〜valid_to の時刻表だけが入っています。期間の切れたフィードは次の更新で消えます
+  en: |-
+    The list of imported GTFS-JP feeds. Each row is one feed, with its terms of use, validity period, and the retrieved file.
+
+    - Terms of use differ by feed (license). Check license and the credit before using a feed
+    - Only timetables within valid_from to valid_to are included. Feeds whose period has ended are removed at the next update
 primary_key:
 - organization_id
 - feed_id
@@ -64,7 +72,7 @@ columns:
   description: 取得した feed.zip の URL
 - name: sha256
   title: SHA-256
-  description: feed.zip の SHA-256。ほかのテーブルの source_sha256 に当たります
+  description: feed.zip の SHA-256。ほかのテーブルの source_sha256 と同じ値です
 - name: bytes
   title: バイト数
 - name: media_type
