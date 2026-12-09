@@ -15,19 +15,19 @@
 
 | テーブル | 内容（GTFS のファイル） |
 | --- | --- |
-| `main.feeds` | フィードの一覧。利用条件・有効期間・取得したファイル（feed_info.txt を含む） |
-| `main.agency` | 事業者（agency.txt） |
-| `main.stops` | 停留所・駅と標柱・のりば（stops.txt） |
-| `main.routes` | 路線（routes.txt） |
-| `main.trips` | 便（trips.txt） |
-| `main.stop_times` | 便ごとの通過時刻（stop_times.txt） |
-| `main.calendar` | 運行する曜日と期間（calendar.txt） |
-| `main.calendar_dates` | 運行日の例外（calendar_dates.txt） |
-| `main.transfers` | 乗り継ぎ（transfers.txt） |
-| `main.shapes` | 経路の形（shapes.txt） |
-| `main.fare_attributes` | 運賃（fare_attributes.txt） |
-| `main.fare_rules` | 運賃の区間（fare_rules.txt） |
-| `main.translations` | 名前の読み仮名と他言語（translations.txt） |
+| `gtfs.feeds` | フィードの一覧。利用条件・有効期間・取得したファイル（feed_info.txt を含む） |
+| `gtfs.agency` | 事業者（agency.txt） |
+| `gtfs.stops` | 停留所・駅と標柱・のりば（stops.txt） |
+| `gtfs.routes` | 路線（routes.txt） |
+| `gtfs.trips` | 便（trips.txt） |
+| `gtfs.stop_times` | 便ごとの通過時刻（stop_times.txt） |
+| `gtfs.calendar` | 運行する曜日と期間（calendar.txt） |
+| `gtfs.calendar_dates` | 運行日の例外（calendar_dates.txt） |
+| `gtfs.transfers` | 乗り継ぎ（transfers.txt） |
+| `gtfs.shapes` | 経路の形（shapes.txt） |
+| `gtfs.fare_attributes` | 運賃（fare_attributes.txt） |
+| `gtfs.fare_rules` | 運賃の区間（fare_rules.txt） |
+| `gtfs.translations` | 名前の読み仮名と他言語（translations.txt） |
 
 ## 使い方
 
@@ -36,22 +36,22 @@
 ```sql
 WITH services AS (
     SELECT organization_id, feed_id, service_id
-    FROM gtfs_data.main.calendar
+    FROM gtfs_data.gtfs.calendar
     WHERE DATE '2026-12-07' BETWEEN start_date AND end_date AND monday
     UNION
     SELECT organization_id, feed_id, service_id
-    FROM gtfs_data.main.calendar_dates
+    FROM gtfs_data.gtfs.calendar_dates
     WHERE date = DATE '2026-12-07' AND exception_type = 1
     EXCEPT
     SELECT organization_id, feed_id, service_id
-    FROM gtfs_data.main.calendar_dates
+    FROM gtfs_data.gtfs.calendar_dates
     WHERE date = DATE '2026-12-07' AND exception_type = 2
 )
 SELECT st.stop_id, s.stop_name, count(*) AS departures
-FROM gtfs_data.main.stop_times AS st
-JOIN gtfs_data.main.trips AS t USING (organization_id, feed_id, trip_id)
+FROM gtfs_data.gtfs.stop_times AS st
+JOIN gtfs_data.gtfs.trips AS t USING (organization_id, feed_id, trip_id)
 JOIN services USING (organization_id, feed_id, service_id)
-JOIN gtfs_data.main.stops AS s USING (organization_id, feed_id, stop_id)
+JOIN gtfs_data.gtfs.stops AS s USING (organization_id, feed_id, stop_id)
 WHERE st.organization_id = 'kumamoto-toshibus'
 GROUP BY ALL
 ORDER BY departures DESC
