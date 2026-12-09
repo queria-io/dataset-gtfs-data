@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 路線
-description: 路線（系統）です。1 行が 1 フィードの 1 路線です。
+title:
+  ja: 路線
+  en: Routes
+description:
+  ja: |-
+    路線（系統）です。1 行が 1 フィードの 1 路線です。
+  en: |-
+    Routes (lines of service). Each row is one route in one feed.
 primary_key:
 - organization_id
 - feed_id
@@ -49,4 +55,4 @@ columns:
   description: フィードの gtfs-data.jp のページ
 - name: source_sha256
   title: 元ファイルの SHA-256
-  description: 取得した feed.zip の SHA-256。feeds の sha256 に当たります
+  description: 取得した feed.zip の SHA-256。feeds の sha256 と同じ値です
