@@ -56,10 +56,10 @@ columns:
 - name: feed_end_date
   title: データの終了日
   description: feed_info.txt の feed_end_date
-- name: page_url
+- name: source_url
   title: 掲載ページの URL
   description: フィードの gtfs-data.jp のページ
-- name: url
+- name: file_url
   title: URL
   description: 取得した feed.zip の URL
 - name: sha256
