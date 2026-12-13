@@ -4,15 +4,17 @@ title:
   en: Stop times
 description:
   ja: |-
-    便ごとの停留所の到着・出発の時刻です。1 行が 1 便の 1 停車です。
+    便ごとの停車地点と時刻、または予約型の便が乗降を受け付ける地点と時間帯です。1 行が 1 便の 1 乗降時点です。
 
     - 時刻は運行日の 0 時からで、日付をまたぐ便は 24 時を超えます（25:10:00 など）
-    - 途中の停車は時刻が空のことがあります（GTFS で省ける）。前後の停車から補ってください
+    - 定時便の途中の停車は、前後の停車時刻から補間するために時刻が空の場合があります
+    - 予約型の便に乗降時間帯がある行は、到着・出発時刻が空です。乗降地点グループを使う行では、location_group_stops からグループ内の地点を取得できます
   en: |-
-    The arrival and departure times at each stop for each trip. Each row is one stop of one trip.
+    Stops and scheduled times, or pickup and drop-off locations and time windows for on-demand service. Each row is one boarding or alighting point in a trip.
 
     - Times count from midnight of the service day, so trips that pass midnight exceed 24:00 (for example, 25:10:00)
-    - Times at intermediate stops can be empty (GTFS allows omitting them). Interpolate them from the preceding and following stops
+    - Scheduled times at intermediate stops can be empty when they are meant to be interpolated from adjacent stops
+    - Rows with an on-demand time window have empty arrival and departure times. For rows that use a location group, find its member stops in location_group_stops
 primary_key:
 - organization_id
 - feed_id
@@ -36,7 +38,7 @@ columns:
   description: 便の中で増えていく番号。連番とは限らない
 - name: stop_id
   title: 標柱 ID
-  description: stops と結合します
+  description: stops と結合します。乗降地点グループを参照する行では空です
 - name: arrival_time
   title: 到着時刻
   description: H:MM:SS
@@ -66,6 +68,27 @@ columns:
   title: 時刻の精度
   description: 1 正確、0 おおよそ
   dimension: categorical
+- name: location_group_id
+  title: 乗降地点グループ ID
+  description: organization_id、feed_id と組で location_groups に結合します
+- name: start_pickup_drop_off_window
+  title: 乗降時間帯の開始
+  description: H:MM:SS
+- name: end_pickup_drop_off_window
+  title: 乗降時間帯の終了
+  description: H:MM:SS
+- name: start_pickup_drop_off_window_seconds
+  title: 乗降時間帯の開始（秒）
+  description: 運行日の 0 時からの秒
+- name: end_pickup_drop_off_window_seconds
+  title: 乗降時間帯の終了（秒）
+  description: 運行日の 0 時からの秒
+- name: pickup_booking_rule_id
+  title: 乗車に適用される予約ルール ID
+  description: organization_id、feed_id と組で booking_rules に結合します
+- name: drop_off_booking_rule_id
+  title: 降車に適用される予約ルール ID
+  description: organization_id、feed_id と組で booking_rules に結合します
 - name: source_url
   title: 出典の URL
   description: フィードの gtfs-data.jp のページ

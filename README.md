@@ -1,6 +1,6 @@
 # GTFS データリポジトリの時刻表
 
-[GTFS データリポジトリ](https://gtfs-data.jp/)に登録された、全国のバス・鉄道・船の時刻表（GTFS-JP）を、SQL で使えるテーブルにしたデータセットです。いま有効な約 550 フィード（コミュニティバスを中心に、路線バス・路面電車・地方の鉄道・船）を、GTFS のファイルごとに 1 つのテーブルにまとめています。
+[GTFS データリポジトリ](https://gtfs-data.jp/)に登録された、全国のバス・鉄道・船の時刻表（GTFS-JP）と予約型交通の乗降情報（GTFS-Flex）を、SQL で使えるテーブルにしたデータセットです。いま有効な約 550 フィード（コミュニティバスを中心に、路線バス・路面電車・地方の鉄道・船）を、GTFS のファイルごとに 1 つのテーブルにまとめています。
 
 ## 出典と利用条件
 
@@ -20,7 +20,10 @@
 | `gtfs.stops` | 停留所・駅と標柱・のりば（stops.txt） |
 | `gtfs.routes` | 路線（routes.txt） |
 | `gtfs.trips` | 便（trips.txt） |
-| `gtfs.stop_times` | 便ごとの通過時刻（stop_times.txt） |
+| `gtfs.stop_times` | 便ごとの通過時刻と予約型の便の乗降時間帯（stop_times.txt） |
+| `gtfs.location_groups` | 予約型の便の乗降地点グループ（location_groups.txt） |
+| `gtfs.location_group_stops` | グループに含まれる乗降地点（location_group_stops.txt） |
+| `gtfs.booking_rules` | 予約の期限と案内（booking_rules.txt） |
 | `gtfs.calendar` | 運行する曜日と期間（calendar.txt） |
 | `gtfs.calendar_dates` | 運行日の例外（calendar_dates.txt） |
 | `gtfs.transfers` | 乗り継ぎ（transfers.txt） |
@@ -58,6 +61,24 @@ ORDER BY departures DESC
 LIMIT 10;
 ```
 
+瑞穂町のデマンド交通で、乗車できる時間帯、候補地点数、何分前までに予約が必要かを確認できます。降車の条件を調べる場合は `drop_off_type` と `drop_off_booking_rule_id` を参照してください。
+
+```sql
+SELECT st.start_pickup_drop_off_window, st.end_pickup_drop_off_window,
+       count(DISTINCT gs.stop_id) AS pickup_stops,
+       b.prior_notice_duration_min
+FROM gtfs_data.gtfs.stop_times AS st
+JOIN gtfs_data.gtfs.location_group_stops AS gs USING (organization_id, feed_id, location_group_id)
+LEFT JOIN gtfs_data.gtfs.booking_rules AS b
+    ON b.organization_id = st.organization_id AND b.feed_id = st.feed_id
+    AND b.booking_rule_id = st.pickup_booking_rule_id
+WHERE st.organization_id = 'mizuhotown'
+    AND st.feed_id = 'DemandResponsiveTransport'
+    AND st.start_pickup_drop_off_window IS NOT NULL
+    AND st.pickup_type = 2
+GROUP BY ALL;
+```
+
 ## 注意
 
 - 収録しているのは、いま有効なファイル（`feeds` の `valid_from`〜`valid_to`）だけです。期間が切れたフィードと古い版は、次の更新で消えます
@@ -66,6 +87,12 @@ LIMIT 10;
 - 時刻は運行日の 0 時からの時刻で、日付をまたぐ便は 24 時を超えます。`arrival_seconds`・`departure_seconds` は同じ時刻を秒で表した列です
 - GTFS-JP の仕様にない列と、`agency_jp.txt`・`office_jp.txt`・`routes_jp.txt` などの GTFS-JP 独自のファイルは収録していません
 
+- GTFS-Flex の乗降地点グループと予約条件を収録します。面で指定された乗降エリア（`locations.geojson`）は収録対象外です
+
 ## 更新
 
 毎日 5 時 17 分（日本時間）に、GTFS データリポジトリの一覧（[API](https://api.gtfs-data.jp/v2/files)）からいま有効なフィードを取り直し、テーブルを作り直します。ビルドの手順は [CONTRIBUTING.md](CONTRIBUTING.md) にあります。
+
+## 変更履歴
+
+- 2026-12-13: GTFS-Flex の乗降地点グループ、構成地点、予約ルールを収録対象に加えました。従来の取り込みで省かれていた乗降時間帯と予約ルールの参照を `stop_times` に保持し、停留所の読み上げ用名称を `stops` に保持します。瑞穂町の配布ファイルで、グループ 1 件、構成地点 125 件、予約ルール 1 件、乗降時間帯を持つ行 2 件を確認しました。

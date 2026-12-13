@@ -5,16 +5,18 @@ title:
   en: GTFS Data Repository timetables
 description:
   ja: |-
-    GTFS データリポジトリ（gtfs-data.jp）に登録された、全国のバス・鉄道・船の時刻表（GTFS-JP）です。停留所・路線・便・通過時刻・運行日・運賃をフィードをまたいで 1 つのテーブルずつにまとめています。
+    GTFS データリポジトリ（gtfs-data.jp）に登録された、全国のバス・鉄道・船の時刻表（GTFS-JP）です。停留所・路線・便・通過時刻・運行日・運賃をフィードをまたいで 1 つのテーブルずつにまとめています。予約型交通のフィードでは、GTFS-Flex の乗降地点グループ、乗降時間帯、予約ルールも参照できます。
 
-    出典：GTFS データリポジトリに登録された各事業者・自治体の GTFS-JP（CC BY 4.0・CC0 1.0 など、フィードごとの利用条件は feeds にあります）。Queria が加工したものです。
+    出典：GTFS データリポジトリに登録された各事業者・自治体の GTFS フィード（CC BY 4.0・CC0 1.0 など、フィードごとの利用条件は feeds にあります）。Queria が加工したものです。
   en: |-
-    Timetables (GTFS-JP) of buses, railways, and ships nationwide registered in the GTFS Data Repository (gtfs-data.jp). The dataset combines stops, routes, trips, stop times, service days, and fares across feeds into one table each.
+    Timetables (GTFS-JP) of buses, railways, and ships nationwide registered in the GTFS Data Repository (gtfs-data.jp). The dataset combines stops, routes, trips, stop times, service days, and fares across feeds into one table each. For on-demand feeds, it also includes GTFS-Flex groups of stops, pickup and drop-off time windows, and booking rules.
 
-    Source: GTFS-JP from each operator and local government registered in the GTFS Data Repository (the terms of use for each feed, such as CC BY 4.0 and CC0 1.0, are in feeds). Processed by Queria.
+    Source: GTFS feeds from each operator and local government registered in the GTFS Data Repository (the terms of use for each feed, such as CC BY 4.0 and CC0 1.0, are in feeds). Processed by Queria.
 topics:
   - GTFS
   - GTFS-JP
+  - GTFS-Flex
+  - デマンド交通
   - 時刻表
   - 公共交通
   - バス
@@ -36,7 +38,7 @@ sources:
     url: https://gtfs-data.jp/
 contributors:
   - id: gtfs_data_publishers
-    title: GTFS データリポジトリに GTFS-JP を登録した各事業者・自治体（feeds の organization_name）
+    title: GTFS データリポジトリに GTFS フィードを登録した各事業者・自治体（feeds の organization_name）
     url: https://gtfs-data.jp/
     roles: [rightsHolder]
 spatial_coverage: [JP]
@@ -44,4 +46,4 @@ update_frequency: daily
 schemas:
   - name: gtfs
     title: GTFS データリポジトリの時刻表
-synonyms: [GTFS, GTFS-JP, 時刻表, バス停, 公共交通]
+synonyms: [GTFS, GTFS-JP, GTFS-Flex, 時刻表, バス停, 公共交通, デマンド交通]

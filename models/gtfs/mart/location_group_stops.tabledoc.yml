@@ -1,0 +1,35 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: グループ内の乗降地点
+  en: Stops in location groups
+description:
+  ja: 乗降地点グループに含まれる地点です。1 行が 1 フィードの 1 グループと 1 地点の組です。
+  en: Stops belonging to location groups. Each row represents one group and one stop in a feed.
+primary_key:
+- organization_id
+- feed_id
+- location_group_id
+- stop_id
+sources:
+- gtfs_data
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを登録した組織の ID（gtfs-data.jp の organization_id）
+- name: feed_id
+  title: フィード ID
+  description: 組織の中のフィードの ID。organization_id と組で feeds と結合します
+- name: location_group_id
+  title: 乗降地点グループ ID
+  description: organization_id、feed_id と組で location_groups に結合します
+- name: stop_id
+  title: 乗降地点 ID
+  description: organization_id、feed_id と組で stops に結合します
+- name: source_url
+  title: 出典の URL
+  description: フィードの gtfs-data.jp のページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した feed.zip の SHA-256。feeds の sha256 と同じ値です
