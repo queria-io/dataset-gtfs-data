@@ -1,0 +1,61 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 予約ルール
+  en: Booking rules
+description:
+  ja: 予約型の便で使う予約期限、利用案内、予約先です。乗車・降車に適用されるルールは stop_times から参照できます。
+  en: Advance booking requirements, instructions and booking contacts for on-demand trips. See stop_times for the pickup and drop-off rules that apply.
+primary_key:
+- organization_id
+- feed_id
+- booking_rule_id
+sources:
+- gtfs_data
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを登録した組織の ID（gtfs-data.jp の organization_id）
+- name: feed_id
+  title: フィード ID
+  description: 組織の中のフィードの ID。organization_id と組で feeds と結合します
+- name: booking_rule_id
+  title: 予約ルール ID
+  description: フィード内のルール ID
+- name: booking_type
+  title: 予約の種類
+  description: 0 即時予約、1 指定時間前までの予約、2 指定日前までの予約
+  dimension: categorical
+- name: prior_notice_duration_min
+  title: 予約に必要な最短の事前時間
+  description: 利用開始の何分前までに予約が必要かを表します
+- name: prior_notice_duration_max
+  title: 予約できる最長の事前時間
+  description: 利用開始の何分前から予約できるかを表します
+- name: prior_notice_last_day
+  title: 予約期限の日
+  description: 利用日の何日前までに予約が必要かを表します
+- name: prior_notice_last_time
+  title: 予約期限の日の締切時刻
+  description: prior_notice_last_day が示す日の時刻。GTFS の時刻文字列です
+- name: prior_notice_start_day
+  title: 予約を受け付け始める日
+  description: 利用日の何日前から予約できるかを表します
+- name: prior_notice_start_time
+  title: 予約を受け付け始める時刻
+  description: prior_notice_start_day が示す日の時刻。GTFS の時刻文字列です
+- name: message
+  title: 予約案内
+- name: phone_number
+  title: 予約の電話番号
+- name: info_url
+  title: 利用案内の URL
+- name: booking_url
+  title: 予約ページの URL
+- name: source_url
+  title: 出典の URL
+  description: フィードの gtfs-data.jp のページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した feed.zip の SHA-256。feeds の sha256 と同じ値です

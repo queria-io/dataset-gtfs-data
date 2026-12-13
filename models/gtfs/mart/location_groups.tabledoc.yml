@@ -1,0 +1,33 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 乗降地点グループ
+  en: Location groups
+description:
+  ja: 予約型の便が乗車や降車を受け付ける地点をまとめたグループです。構成地点は location_group_stops を参照してください。
+  en: Groups of stops where an on-demand trip can pick up or drop off riders. See location_group_stops for the stops in each group.
+primary_key:
+- organization_id
+- feed_id
+- location_group_id
+sources:
+- gtfs_data
+spatial_coverage:
+- JP
+columns:
+- name: organization_id
+  title: 組織 ID
+  description: データを登録した組織の ID（gtfs-data.jp の organization_id）
+- name: feed_id
+  title: フィード ID
+  description: 組織の中のフィードの ID。organization_id と組で feeds と結合します
+- name: location_group_id
+  title: 乗降地点グループ ID
+  description: フィード内のグループ ID
+- name: location_group_name
+  title: グループ名
+- name: source_url
+  title: 出典の URL
+  description: フィードの gtfs-data.jp のページ
+- name: source_sha256
+  title: 元ファイルの SHA-256
+  description: 取得した feed.zip の SHA-256。feeds の sha256 と同じ値です
