@@ -26,72 +26,152 @@ spatial_coverage:
 - JP
 columns:
 - name: organization_id
-  title: 組織 ID
-  description: データを登録した組織の ID（gtfs-data.jp の organization_id）
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを登録した組織の ID（gtfs-data.jp の organization_id）
+    en: ID of the organization that registered the data (organization_id in gtfs-data.jp)
 - name: feed_id
-  title: フィード ID
-  description: 組織の中のフィードの ID。organization_id と組で feeds と結合します
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: 組織の中のフィードの ID。organization_id と組で feeds と結合します
+    en: ID of the feed within the organization. Join to feeds with the pair with organization_id
 - name: trip_id
-  title: 便 ID
+  title:
+    ja: 便 ID
+    en: Trip ID
 - name: stop_sequence
-  title: 停車の順番
-  description: 便の中で増えていく番号。連番とは限らない
+  title:
+    ja: 停車の順番
+    en: Stop sequence
+  description:
+    ja: 便の中で増えていく番号。連番とは限らない
+    en: Number that increases within a trip. Not necessarily consecutive
 - name: stop_id
-  title: 標柱 ID
-  description: stops と結合します。乗降地点グループを参照する行では空です
+  title:
+    ja: 標柱 ID
+    en: Marker post ID
+  description:
+    ja: stops と結合します。乗降地点グループを参照する行では空です
+    en: Joins with stops. Empty in rows that refer to a location group
 - name: arrival_time
-  title: 到着時刻
+  title:
+    ja: 到着時刻
+    en: Arrival time
   description: H:MM:SS
 - name: departure_time
-  title: 出発時刻
+  title:
+    ja: 出発時刻
+    en: Departure time
   description: H:MM:SS
 - name: arrival_seconds
-  title: 到着時刻（秒）
-  description: 運行日の 0 時からの秒
+  title:
+    ja: 到着時刻（秒）
+    en: Arrival time (seconds)
+  description:
+    ja: 運行日の 0 時からの秒
+    en: Seconds from 00:00 of the service day
 - name: departure_seconds
-  title: 出発時刻（秒）
-  description: 運行日の 0 時からの秒
+  title:
+    ja: 出発時刻（秒）
+    en: Departure time (seconds)
+  description:
+    ja: 運行日の 0 時からの秒
+    en: Seconds from 00:00 of the service day
 - name: stop_headsign
-  title: この停車での行き先
+  title:
+    ja: この停車での行き先
+    en: Destination at this stop
 - name: pickup_type
-  title: 乗車
-  description: 0 可、1 不可、2 電話予約、3 運転手に申し出
+  title:
+    ja: 乗車
+    en: Boarding
+  description:
+    ja: 0 可、1 不可、2 電話予約、3 運転手に申し出
+    en: 0 allowed, 1 not allowed, 2 phone reservation, 3 request to the driver
   dimension: categorical
 - name: drop_off_type
-  title: 降車
-  description: 0 可、1 不可、2 電話予約、3 運転手に申し出
+  title:
+    ja: 降車
+    en: Alighting
+  description:
+    ja: 0 可、1 不可、2 電話予約、3 運転手に申し出
+    en: 0 allowed, 1 not allowed, 2 phone reservation, 3 request to the driver
   dimension: categorical
 - name: shape_dist_traveled
-  title: 経路上の距離
-  description: shapes と同じ単位
+  title:
+    ja: 経路上の距離
+    en: Distance along the route
+  description:
+    ja: shapes と同じ単位
+    en: Same unit as shapes
 - name: timepoint
-  title: 時刻の精度
-  description: 1 正確、0 おおよそ
+  title:
+    ja: 時刻の精度
+    en: Time precision
+  description:
+    ja: 1 正確、0 おおよそ
+    en: 1 exact, 0 approximate
   dimension: categorical
 - name: location_group_id
-  title: 乗降地点グループ ID
-  description: organization_id、feed_id と組で location_groups に結合します
+  title:
+    ja: 乗降地点グループ ID
+    en: Boarding/alighting point group ID
+  description:
+    ja: organization_id、feed_id と組で location_groups に結合します
+    en: Joins to location_groups together with organization_id and feed_id
 - name: start_pickup_drop_off_window
-  title: 乗降時間帯の開始
+  title:
+    ja: 乗降時間帯の開始
+    en: Start of boarding/alighting time window
   description: H:MM:SS
 - name: end_pickup_drop_off_window
-  title: 乗降時間帯の終了
+  title:
+    ja: 乗降時間帯の終了
+    en: End of boarding/alighting time window
   description: H:MM:SS
 - name: start_pickup_drop_off_window_seconds
-  title: 乗降時間帯の開始（秒）
-  description: 運行日の 0 時からの秒
+  title:
+    ja: 乗降時間帯の開始（秒）
+    en: Start of boarding/alighting time window (seconds)
+  description:
+    ja: 運行日の 0 時からの秒
+    en: Seconds from 00:00 of the service day
 - name: end_pickup_drop_off_window_seconds
-  title: 乗降時間帯の終了（秒）
-  description: 運行日の 0 時からの秒
+  title:
+    ja: 乗降時間帯の終了（秒）
+    en: End of boarding/alighting time window (seconds)
+  description:
+    ja: 運行日の 0 時からの秒
+    en: Seconds from 00:00 of the service day
 - name: pickup_booking_rule_id
-  title: 乗車に適用される予約ルール ID
-  description: organization_id、feed_id と組で booking_rules に結合します
+  title:
+    ja: 乗車に適用される予約ルール ID
+    en: Booking rule ID applied to boarding
+  description:
+    ja: organization_id、feed_id と組で booking_rules に結合します
+    en: Joins to booking_rules together with organization_id and feed_id
 - name: drop_off_booking_rule_id
-  title: 降車に適用される予約ルール ID
-  description: organization_id、feed_id と組で booking_rules に結合します
+  title:
+    ja: 降車に適用される予約ルール ID
+    en: Booking rule ID applied to alighting
+  description:
+    ja: organization_id、feed_id と組で booking_rules に結合します
+    en: Joins to booking_rules together with organization_id and feed_id
 - name: source_url
-  title: 出典の URL
-  description: フィードの gtfs-data.jp のページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの gtfs-data.jp のページ
+    en: gtfs-data.jp page of the feed
 - name: source_sha256
-  title: 元ファイルの SHA-256
-  description: 取得した feed.zip の SHA-256。feeds の sha256 と同じ値です
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した feed.zip の SHA-256。feeds の sha256 と同じ値です
+    en: SHA-256 of the obtained feed.zip. The same value as sha256 in feeds

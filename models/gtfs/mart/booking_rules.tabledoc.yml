@@ -15,47 +15,103 @@ spatial_coverage:
 - JP
 columns:
 - name: organization_id
-  title: 組織 ID
-  description: データを登録した組織の ID（gtfs-data.jp の organization_id）
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを登録した組織の ID（gtfs-data.jp の organization_id）
+    en: ID of the organization that registered the data (organization_id in gtfs-data.jp)
 - name: feed_id
-  title: フィード ID
-  description: 組織の中のフィードの ID。organization_id と組で feeds と結合します
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: 組織の中のフィードの ID。organization_id と組で feeds と結合します
+    en: ID of the feed within the organization. Join to feeds with the pair with organization_id
 - name: booking_rule_id
-  title: 予約ルール ID
-  description: フィード内のルール ID
+  title:
+    ja: 予約ルール ID
+    en: Booking rule ID
+  description:
+    ja: フィード内のルール ID
+    en: Rule ID within the feed
 - name: booking_type
-  title: 予約の種類
-  description: 0 即時予約、1 指定時間前までの予約、2 指定日前までの予約
+  title:
+    ja: 予約の種類
+    en: Booking type
+  description:
+    ja: 0 即時予約、1 指定時間前までの予約、2 指定日前までの予約
+    en: 0 immediate reservation, 1 reservation by a specified time before, 2 reservation by a specified date before
   dimension: categorical
 - name: prior_notice_duration_min
-  title: 予約に必要な最短の事前時間
-  description: 利用開始の何分前までに予約が必要かを表します
+  title:
+    ja: 予約に必要な最短の事前時間
+    en: Shortest advance time required for booking
+  description:
+    ja: 利用開始の何分前までに予約が必要かを表します
+    en: Indicates how many minutes before the start of use a reservation is required
 - name: prior_notice_duration_max
-  title: 予約できる最長の事前時間
-  description: 利用開始の何分前から予約できるかを表します
+  title:
+    ja: 予約できる最長の事前時間
+    en: Longest advance time for booking
+  description:
+    ja: 利用開始の何分前から予約できるかを表します
+    en: Indicates how many minutes before the start of use reservations can be made
 - name: prior_notice_last_day
-  title: 予約期限の日
-  description: 利用日の何日前までに予約が必要かを表します
+  title:
+    ja: 予約期限の日
+    en: Booking deadline date
+  description:
+    ja: 利用日の何日前までに予約が必要かを表します
+    en: Indicates how many days before the date of use a reservation is required
 - name: prior_notice_last_time
-  title: 予約期限の日の締切時刻
-  description: prior_notice_last_day が示す日の時刻。GTFS の時刻文字列です
+  title:
+    ja: 予約期限の日の締切時刻
+    en: Cutoff time on the booking deadline date
+  description:
+    ja: prior_notice_last_day が示す日の時刻。GTFS の時刻文字列です
+    en: Time on the day indicated by prior_notice_last_day. GTFS time string
 - name: prior_notice_start_day
-  title: 予約を受け付け始める日
-  description: 利用日の何日前から予約できるかを表します
+  title:
+    ja: 予約を受け付け始める日
+    en: Date when booking acceptance starts
+  description:
+    ja: 利用日の何日前から予約できるかを表します
+    en: Indicates how many days before the date of use reservations can be made
 - name: prior_notice_start_time
-  title: 予約を受け付け始める時刻
-  description: prior_notice_start_day が示す日の時刻。GTFS の時刻文字列です
+  title:
+    ja: 予約を受け付け始める時刻
+    en: Time when booking acceptance starts
+  description:
+    ja: prior_notice_start_day が示す日の時刻。GTFS の時刻文字列です
+    en: Time on the day indicated by prior_notice_start_day. GTFS time string
 - name: message
-  title: 予約案内
+  title:
+    ja: 予約案内
+    en: Booking information
 - name: phone_number
-  title: 予約の電話番号
+  title:
+    ja: 予約の電話番号
+    en: Booking phone number
 - name: info_url
-  title: 利用案内の URL
+  title:
+    ja: 利用案内の URL
+    en: Usage guide URL
 - name: booking_url
-  title: 予約ページの URL
+  title:
+    ja: 予約ページの URL
+    en: Booking page URL
 - name: source_url
-  title: 出典の URL
-  description: フィードの gtfs-data.jp のページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの gtfs-data.jp のページ
+    en: gtfs-data.jp page of the feed
 - name: source_sha256
-  title: 元ファイルの SHA-256
-  description: 取得した feed.zip の SHA-256。feeds の sha256 と同じ値です
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した feed.zip の SHA-256。feeds の sha256 と同じ値です
+    en: SHA-256 of the obtained feed.zip. The same value as sha256 in feeds

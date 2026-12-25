@@ -15,19 +15,41 @@ spatial_coverage:
 - JP
 columns:
 - name: organization_id
-  title: 組織 ID
-  description: データを登録した組織の ID（gtfs-data.jp の organization_id）
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを登録した組織の ID（gtfs-data.jp の organization_id）
+    en: ID of the organization that registered the data (organization_id in gtfs-data.jp)
 - name: feed_id
-  title: フィード ID
-  description: 組織の中のフィードの ID。organization_id と組で feeds と結合します
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: 組織の中のフィードの ID。organization_id と組で feeds と結合します
+    en: ID of the feed within the organization. Join to feeds with the pair with organization_id
 - name: location_group_id
-  title: 乗降地点グループ ID
-  description: フィード内のグループ ID
+  title:
+    ja: 乗降地点グループ ID
+    en: Boarding/alighting point group ID
+  description:
+    ja: フィード内のグループ ID
+    en: Group ID within the feed
 - name: location_group_name
-  title: グループ名
+  title:
+    ja: グループ名
+    en: Group name
 - name: source_url
-  title: 出典の URL
-  description: フィードの gtfs-data.jp のページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの gtfs-data.jp のページ
+    en: gtfs-data.jp page of the feed
 - name: source_sha256
-  title: 元ファイルの SHA-256
-  description: 取得した feed.zip の SHA-256。feeds の sha256 と同じ値です
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した feed.zip の SHA-256。feeds の sha256 と同じ値です
+    en: SHA-256 of the obtained feed.zip. The same value as sha256 in feeds
