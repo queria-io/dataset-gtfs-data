@@ -55,6 +55,7 @@ columns:
     ja: 主な運行地域の都道府県（JIS X 0401 の 2 桁）
     en: Prefecture of the main operating area (2 digits of JIS X 0401)
   dimension: categorical
+  entity: prefecture
 - name: license
   title:
     ja: ライセンス
