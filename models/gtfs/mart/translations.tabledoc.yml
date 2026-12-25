@@ -17,36 +17,76 @@ spatial_coverage:
 - JP
 columns:
 - name: organization_id
-  title: 組織 ID
-  description: データを登録した組織の ID（gtfs-data.jp の organization_id）
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを登録した組織の ID（gtfs-data.jp の organization_id）
+    en: ID of the organization that registered the data (organization_id in gtfs-data.jp)
 - name: feed_id
-  title: フィード ID
-  description: 組織の中のフィードの ID。organization_id と組で feeds と結合します
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: 組織の中のフィードの ID。organization_id と組で feeds と結合します
+    en: ID of the feed within the organization. Join to feeds with the pair with organization_id
 - name: table_name
-  title: テーブル
-  description: stops・routes など
+  title:
+    ja: テーブル
+    en: Table
+  description:
+    ja: stops・routes など
+    en: stops, routes, etc.
   dimension: categorical
 - name: field_name
-  title: 列
-  description: stop_name など
+  title:
+    ja: 列
+    en: Column
+  description:
+    ja: stop_name など
+    en: stop_name, etc.
   dimension: categorical
 - name: language
-  title: 言語
-  description: ja-Hrkt（読み仮名）・en など
+  title:
+    ja: 言語
+    en: Language
+  description:
+    ja: ja-Hrkt（読み仮名）・en など
+    en: ja-Hrkt (kana reading), en, etc.
   dimension: categorical
 - name: translation
-  title: 訳
+  title:
+    ja: 訳
+    en: Translation
 - name: record_id
-  title: 行の ID
-  description: table_name の行の ID
+  title:
+    ja: 行の ID
+    en: Row ID
+  description:
+    ja: table_name の行の ID
+    en: ID of the row in table_name
 - name: record_sub_id
-  title: 行の副 ID
+  title:
+    ja: 行の副 ID
+    en: Row sub-ID
 - name: field_value
-  title: 元の値
-  description: record_id の代わりに値で指すとき
+  title:
+    ja: 元の値
+    en: Original value
+  description:
+    ja: record_id の代わりに値で指すとき
+    en: When pointing by value instead of record_id
 - name: source_url
-  title: 出典の URL
-  description: フィードの gtfs-data.jp のページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの gtfs-data.jp のページ
+    en: gtfs-data.jp page of the feed
 - name: source_sha256
-  title: 元ファイルの SHA-256
-  description: 取得した feed.zip の SHA-256。feeds の sha256 と同じ値です
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した feed.zip の SHA-256。feeds の sha256 と同じ値です
+    en: SHA-256 of the obtained feed.zip. The same value as sha256 in feeds

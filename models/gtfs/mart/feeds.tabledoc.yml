@@ -22,61 +22,129 @@ spatial_coverage:
 - JP
 columns:
 - name: organization_id
-  title: 組織 ID
-  description: データを登録した組織の ID（gtfs-data.jp の organization_id）
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを登録した組織の ID（gtfs-data.jp の organization_id）
+    en: ID of the organization that registered the data (organization_id in gtfs-data.jp)
 - name: organization_name
-  title: 組織名
+  title:
+    ja: 組織名
+    en: Organization name
 - name: organization_url
-  title: 組織の Web サイト
+  title:
+    ja: 組織の Web サイト
+    en: Organization website
 - name: feed_id
-  title: フィード ID
-  description: 組織の中のフィードの ID。organization_id と組で feeds と結合します
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: 組織の中のフィードの ID。organization_id と組で feeds と結合します
+    en: ID of the feed within the organization. Join to feeds with the pair with organization_id
 - name: feed_name
-  title: フィード名
+  title:
+    ja: フィード名
+    en: Feed name
 - name: prefecture_code
-  title: 都道府県コード
-  description: 主な運行地域の都道府県（JIS X 0401 の 2 桁）
+  title:
+    ja: 都道府県コード
+    en: Prefecture code
+  description:
+    ja: 主な運行地域の都道府県（JIS X 0401 の 2 桁）
+    en: Prefecture of the main operating area (2 digits of JIS X 0401)
   dimension: categorical
 - name: license
-  title: ライセンス
-  description: CC BY 4.0・CC0 1.0・CC BY 2.1 JP など。登録された表記のまま
+  title:
+    ja: ライセンス
+    en: License
+  description:
+    ja: CC BY 4.0・CC0 1.0・CC BY 2.1 JP など。登録された表記のまま
+    en: CC BY 4.0, CC0 1.0, CC BY 2.1 JP, etc. As registered
   dimension: categorical
 - name: license_url
-  title: ライセンスの URL
+  title:
+    ja: ライセンスの URL
+    en: License URL
 - name: valid_from
-  title: 有効期間の始まり
-  description: このファイルの時刻表を使ってよい最初の日
+  title:
+    ja: 有効期間の始まり
+    en: Start of validity period
+  description:
+    ja: このファイルの時刻表を使ってよい最初の日
+    en: First day on which the timetable of this file may be used
 - name: valid_to
-  title: 有効期間の終わり
-  description: このファイルの時刻表を使ってよい最後の日
+  title:
+    ja: 有効期間の終わり
+    en: End of validity period
+  description:
+    ja: このファイルの時刻表を使ってよい最後の日
+    en: Last day on which the timetable of this file may be used
 - name: published_at
-  title: 公開日時
-  description: gtfs-data.jp にこのファイルが公開された日時
+  title:
+    ja: 公開日時
+    en: Release date and time
+  description:
+    ja: gtfs-data.jp にこのファイルが公開された日時
+    en: Date and time when this file was published on gtfs-data.jp
 - name: publisher_name
-  title: 作成者
-  description: feed_info.txt の feed_publisher_name
+  title:
+    ja: 作成者
+    en: Creator
+  description:
+    ja: feed_info.txt の feed_publisher_name
+    en: feed_publisher_name of feed_info.txt
 - name: feed_version
-  title: フィードのバージョン
-  description: feed_info.txt の feed_version
+  title:
+    ja: フィードのバージョン
+    en: Feed version
+  description:
+    ja: feed_info.txt の feed_version
+    en: feed_version of feed_info.txt
 - name: feed_start_date
-  title: データの開始日
-  description: feed_info.txt の feed_start_date
+  title:
+    ja: データの開始日
+    en: Data start date
+  description:
+    ja: feed_info.txt の feed_start_date
+    en: feed_start_date of feed_info.txt
 - name: feed_end_date
-  title: データの終了日
-  description: feed_info.txt の feed_end_date
+  title:
+    ja: データの終了日
+    en: Data end date
+  description:
+    ja: feed_info.txt の feed_end_date
+    en: feed_end_date of feed_info.txt
 - name: source_url
-  title: 掲載ページの URL
-  description: フィードの gtfs-data.jp のページ
+  title:
+    ja: 掲載ページの URL
+    en: URL of the posting page
+  description:
+    ja: フィードの gtfs-data.jp のページ
+    en: gtfs-data.jp page of the feed
 - name: file_url
   title: URL
-  description: 取得した feed.zip の URL
+  description:
+    ja: 取得した feed.zip の URL
+    en: URL of the obtained feed.zip
 - name: sha256
   title: SHA-256
-  description: feed.zip の SHA-256。ほかのテーブルの source_sha256 と同じ値です
+  description:
+    ja: feed.zip の SHA-256。ほかのテーブルの source_sha256 と同じ値です
+    en: SHA-256 of feed.zip. Same value as source_sha256 in other tables
 - name: bytes
-  title: バイト数
+  title:
+    ja: バイト数
+    en: Number of bytes
 - name: media_type
-  title: メディアタイプ
+  title:
+    ja: メディアタイプ
+    en: Media type
 - name: retrieved_at
-  title: 取得日時
-  description: 取得した日時（UTC）
+  title:
+    ja: 取得日時
+    en: Retrieval date and time
+  description:
+    ja: 取得した日時（UTC）
+    en: Retrieval date and time (UTC)

@@ -22,25 +22,53 @@ spatial_coverage:
 - JP
 columns:
 - name: organization_id
-  title: 組織 ID
-  description: データを登録した組織の ID（gtfs-data.jp の organization_id）
+  title:
+    ja: 組織 ID
+    en: Organization ID
+  description:
+    ja: データを登録した組織の ID（gtfs-data.jp の organization_id）
+    en: ID of the organization that registered the data (organization_id in gtfs-data.jp)
 - name: feed_id
-  title: フィード ID
-  description: 組織の中のフィードの ID。organization_id と組で feeds と結合します
+  title:
+    ja: フィード ID
+    en: Feed ID
+  description:
+    ja: 組織の中のフィードの ID。organization_id と組で feeds と結合します
+    en: ID of the feed within the organization. Join to feeds with the pair with organization_id
 - name: shape_id
-  title: 経路の形の ID
+  title:
+    ja: 経路の形の ID
+    en: Route shape ID
 - name: shape_pt_sequence
-  title: 点の順番
+  title:
+    ja: 点の順番
+    en: Point order
 - name: shape_pt_lat
-  title: 緯度
+  title:
+    ja: 緯度
+    en: Latitude
 - name: shape_pt_lon
-  title: 経度
+  title:
+    ja: 経度
+    en: Longitude
 - name: shape_dist_traveled
-  title: 起点からの距離
-  description: 単位はフィードごと
+  title:
+    ja: 起点からの距離
+    en: Distance from origin
+  description:
+    ja: 単位はフィードごと
+    en: The unit differs by feed
 - name: source_url
-  title: 出典の URL
-  description: フィードの gtfs-data.jp のページ
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: フィードの gtfs-data.jp のページ
+    en: gtfs-data.jp page of the feed
 - name: source_sha256
-  title: 元ファイルの SHA-256
-  description: 取得した feed.zip の SHA-256。feeds の sha256 と同じ値です
+  title:
+    ja: 元ファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: 取得した feed.zip の SHA-256。feeds の sha256 と同じ値です
+    en: SHA-256 of the obtained feed.zip. The same value as sha256 in feeds
