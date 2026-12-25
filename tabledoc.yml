@@ -45,5 +45,7 @@ spatial_coverage: [JP]
 update_frequency: daily
 schemas:
   - name: gtfs
-    title: GTFS データリポジトリの時刻表
+    title:
+      ja: GTFS データリポジトリの時刻表
+      en: Timetables from the GTFS Data Repository
 synonyms: [GTFS, GTFS-JP, GTFS-Flex, 時刻表, バス停, 公共交通, デマンド交通]
