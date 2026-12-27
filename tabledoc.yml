@@ -13,20 +13,36 @@ description:
 
     Source: GTFS feeds from each operator and local government registered in the GTFS Data Repository (the terms of use for each feed, such as CC BY 4.0 and CC0 1.0, are in feeds). Processed by Queria.
 topics:
-  - GTFS
-  - GTFS-JP
-  - GTFS-Flex
-  - デマンド交通
-  - 時刻表
-  - 公共交通
-  - バス
-  - コミュニティバス
-  - 鉄道
-  - 停留所
-  - 路線
-  - 運賃
-  - 交通
-  - GIS
+  ja:
+    - GTFS
+    - GTFS-JP
+    - GTFS-Flex
+    - デマンド交通
+    - 時刻表
+    - 公共交通
+    - バス
+    - コミュニティバス
+    - 鉄道
+    - 停留所
+    - 路線
+    - 運賃
+    - 交通
+    - GIS
+  en:
+    - GTFS
+    - GTFS-JP
+    - GTFS-Flex
+    - on-demand transport
+    - timetables
+    - public transit
+    - buses
+    - community buses
+    - railways
+    - stops
+    - routes
+    - fares
+    - transport
+    - GIS
 language: ja
 licenses:
   - CC-BY-4.0
