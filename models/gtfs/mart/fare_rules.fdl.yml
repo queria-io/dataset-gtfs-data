@@ -1,16 +1,13 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: gtfs.fare_rules
 title:
-  ja: 事業者
-  en: Agencies
+  ja: 運賃の区間
+  en: Fare rules
 description:
   ja: |-
-    フィードに載っている交通事業者です。1 行が 1 フィードの 1 事業者です。
+    運賃が適用される路線・区間です。1 行が 1 運賃の 1 区間です。
   en: |-
-    The transit agencies listed in the feeds. Each row is one agency in one feed.
-primary_key:
-- organization_id
-- feed_id
-- agency_id
+    The routes and sections to which each fare applies. Each row is one section of one fare.
 sources:
 - gtfs_data
 spatial_coverage:
@@ -30,41 +27,32 @@ columns:
   description:
     ja: 組織の中のフィードの ID。organization_id と組で feeds と結合します
     en: ID of the feed within the organization. Join to feeds with the pair with organization_id
-- name: agency_id
+- name: fare_id
   title:
-    ja: 事業者 ID
-    en: Operator ID
+    ja: 運賃 ID
+    en: Fare ID
+- name: route_id
+  title:
+    ja: 路線 ID
+    en: Route ID
+- name: origin_id
+  title:
+    ja: 乗車の運賃エリア
+    en: Boarding fare area
   description:
-    ja: フィードの中の ID。法人番号が入っていることが多い
-    en: ID within the feed. Often contains the corporate number
-- name: agency_name
+    ja: stops の zone_id
+    en: zone_id in stops
+- name: destination_id
   title:
-    ja: 事業者名
-    en: Operator name
-- name: agency_url
+    ja: 降車の運賃エリア
+    en: Alighting fare area
+  description:
+    ja: stops の zone_id
+    en: zone_id in stops
+- name: contains_id
   title:
-    ja: 事業者の URL
-    en: Operator URL
-- name: agency_timezone
-  title:
-    ja: タイムゾーン
-    en: Time zone
-- name: agency_lang
-  title:
-    ja: 言語
-    en: Language
-- name: agency_phone
-  title:
-    ja: 電話番号
-    en: Phone number
-- name: agency_fare_url
-  title:
-    ja: 運賃の案内の URL
-    en: URL of fare information
-- name: agency_email
-  title:
-    ja: メールアドレス
-    en: Email address
+    ja: 通過する運賃エリア
+    en: Fare areas passed through
 - name: source_url
   title:
     ja: 出典の URL
