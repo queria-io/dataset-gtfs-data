@@ -1,14 +1,16 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: gtfs.location_group_stops
 title:
-  ja: 乗降地点グループ
-  en: Location groups
+  ja: グループ内の乗降地点
+  en: Stops in location groups
 description:
-  ja: 予約型の便が乗車や降車を受け付ける地点をまとめたグループです。構成地点は location_group_stops を参照してください。
-  en: Groups of stops where an on-demand trip can pick up or drop off riders. See location_group_stops for the stops in each group.
+  ja: 乗降地点グループに含まれる地点です。1 行が 1 フィードの 1 グループと 1 地点の組です。
+  en: Stops belonging to location groups. Each row represents one group and one stop in a feed.
 primary_key:
 - organization_id
 - feed_id
 - location_group_id
+- stop_id
 sources:
 - gtfs_data
 spatial_coverage:
@@ -33,12 +35,15 @@ columns:
     ja: 乗降地点グループ ID
     en: Boarding/alighting point group ID
   description:
-    ja: フィード内のグループ ID
-    en: Group ID within the feed
-- name: location_group_name
+    ja: organization_id、feed_id と組で location_groups に結合します
+    en: Joins to location_groups together with organization_id and feed_id
+- name: stop_id
   title:
-    ja: グループ名
-    en: Group name
+    ja: 乗降地点 ID
+    en: Boarding/alighting point ID
+  description:
+    ja: organization_id、feed_id と組で stops に結合します
+    en: Joins to stops together with organization_id and feed_id
 - name: source_url
   title:
     ja: 出典の URL

@@ -1,12 +1,21 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: gtfs.fare_attributes
 title:
-  ja: 乗り継ぎ
-  en: Transfers
+  ja: 運賃
+  en: Fares
 description:
   ja: |-
-    地点の間の乗り継ぎの決まりです。1 行が 1 フィードの 1 組の地点です。
+    運賃の額です。1 行が 1 フィードの 1 運賃です。
+
+    - どの区間に適用されるかは fare_rules で決まります
   en: |-
-    Transfer rules between locations. Each row is one pair of locations in one feed.
+    Fare amounts. Each row is one fare in one feed.
+
+    - fare_rules determines which routes and sections each fare applies to
+primary_key:
+- organization_id
+- feed_id
+- fare_id
 sources:
 - gtfs_data
 spatial_coverage:
@@ -26,42 +35,45 @@ columns:
   description:
     ja: 組織の中のフィードの ID。organization_id と組で feeds と結合します
     en: ID of the feed within the organization. Join to feeds with the pair with organization_id
-- name: from_stop_id
+- name: fare_id
   title:
-    ja: 乗り継ぐ前の地点 ID
-    en: Point ID before transfer
-- name: to_stop_id
+    ja: 運賃 ID
+    en: Fare ID
+- name: agency_id
   title:
-    ja: 乗り継いだ後の地点 ID
-    en: Point ID after transfer
-- name: from_route_id
+    ja: 事業者 ID
+    en: Operator ID
+- name: price
   title:
-    ja: 乗り継ぐ前の路線 ID
-    en: Route ID before transfer
-- name: to_route_id
+    ja: 金額
+    en: Amount
+- name: currency_type
   title:
-    ja: 乗り継いだ後の路線 ID
-    en: Route ID after transfer
-- name: from_trip_id
-  title:
-    ja: 乗り継ぐ前の便 ID
-    en: Trip ID before transfer
-- name: to_trip_id
-  title:
-    ja: 乗り継いだ後の便 ID
-    en: Trip ID after transfer
-- name: transfer_type
-  title:
-    ja: 種類
-    en: Kind
+    ja: 通貨
+    en: Currency
   description:
-    ja: 0 推奨、1 接続を保証、2 最小の乗り継ぎ時間あり、3 不可
-    en: 0 recommended, 1 connection guaranteed, 2 minimum transfer time required, 3 not possible
+    ja: JPY など
+    en: JPY, etc.
   dimension: categorical
-- name: min_transfer_time
+- name: payment_method
   title:
-    ja: 最小の乗り継ぎ時間
-    en: Minimum transfer time
+    ja: 支払いの時点
+    en: Time of payment
+  description:
+    ja: 0 乗車後、1 乗車前
+    en: 0 after boarding, 1 before boarding
+  dimension: categorical
+- name: transfers
+  title:
+    ja: 乗り継ぎ回数
+    en: Number of transfers
+  description:
+    ja: NULL は無制限
+    en: NULL means unlimited
+- name: transfer_duration
+  title:
+    ja: 乗り継ぎの有効時間
+    en: Transfer validity time
   description:
     ja: 秒
     en: Seconds
